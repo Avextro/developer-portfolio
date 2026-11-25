@@ -22,7 +22,7 @@ const goatTradieApp: Project = {
   name: "GOAT Tradie Business App",
   context: "Professional",
   description: "",
-  role: "Full Stack Developer & Technical Project Manag er",
+  role: "Full Stack Developer & Technical Project Manager",
   technologies: [
     flutter,
     dart,
