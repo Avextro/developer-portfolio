@@ -16,6 +16,7 @@ import {
   SiReact,
   SiRevenuecat,
   SiSharp,
+  SiTerraform,
   SiTypescript,
 } from "react-icons/si";
 import type { Technology } from "../types/technology";
@@ -86,11 +87,16 @@ export const react: Technology = {
   icon: SiReact,
 };
 
-// Backend & Firebase
+// Backend & Cloud
 export const firebaseAuthentication: Technology = {
   name: "Firebase Authentication",
   category: "Backend",
   icon: SiFirebase,
+};
+export const terraform: Technology = {
+  name: "Terraform",
+  category: "Backend",
+  icon: SiTerraform,
 };
 export const cloudFunctions: Technology = {
   name: "Cloud Functions",

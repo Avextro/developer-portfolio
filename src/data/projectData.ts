@@ -33,6 +33,7 @@ const goatTradieApp: Project = {
     revenueCat,
     googleCloud,
   ],
+  liveUrl: "https://goattradie.app",
 };
 
 const goatTradieAdmin: Project = {
@@ -68,6 +69,7 @@ const vexelDisplay: Project = {
   description: "",
   role: "Sole Full Stack Developer",
   technologies: [cpp, react],
+  githubUrl: "https://github.com/Avextro/Vexel-Display",
 };
 
 const cab202: Project = {
@@ -77,43 +79,44 @@ const cab202: Project = {
   description: "",
   role: "Sole Developer",
   technologies: [cpp, assembly],
+  githubUrl: "https://github.com/Avextro/CAB202-Microprocessors",
 };
 
-const cab301: Project = {
-  id: "cab-301",
-  name: "Inventory Management System",
-  context: "University",
-  description: "",
-  role: "Sole Developer",
-  technologies: [csharp],
-};
+// const cab301: Project = {
+//   id: "cab-301",
+//   name: "Inventory Management System",
+//   context: "University",
+//   description: "",
+//   role: "Sole Developer",
+//   technologies: [csharp],
+// };
 
-const cab320: Project = {
-  id: "cab-320",
-  name: "AI Image Classification",
-  context: "University",
-  description: "",
-  role: "Sole Developer",
-  technologies: [python],
-};
+// const cab320: Project = {
+//   id: "cab-320",
+//   name: "AI Image Classification",
+//   context: "University",
+//   description: "",
+//   role: "Sole Developer",
+//   technologies: [python],
+// };
 
 const egb339: Project = {
   id: "egb-339",
-  name: "Robotics - Environment Processing & Interaction",
+  name: "Robotic Kinematics & Vision",
   context: "University",
   description: "",
   role: "Sole Developer",
   technologies: [python],
 };
 
-const cab401: Project = {
-  id: "cab-401",
-  name: "Parrellel Processing of Genome Data",
-  context: "University",
-  description: "",
-  role: "Sole Developer",
-  technologies: [cpp],
-};
+// const cab401: Project = {
+//   id: "cab-401",
+//   name: "Parrellel Processing of Genome Data",
+//   context: "University",
+//   description: "",
+//   role: "Sole Developer",
+//   technologies: [cpp],
+// };
 
 const cab302: Project = {
   id: "cab-302",
@@ -129,10 +132,10 @@ export const projects: Project[] = [
   goatTradieAdmin,
   goatTradieEstimatingTool,
   vexelDisplay,
-  cab202,
-  cab301,
-  cab320,
-  egb339,
-  cab401,
-  cab302,
+  cab202, // microprocessor
+  //cab301,   // C# inventory
+  //cab320,   // ai
+  egb339, // robotics
+  //cab401,   // parallel
+  cab302, // pet manager
 ];
