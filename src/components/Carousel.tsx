@@ -40,6 +40,7 @@ function Carousel({
   const dragStartX = useRef(0);
   const dragStartTime = useRef(0);
   const isDragging = useRef(false);
+  const hasDragged = useRef(false);
 
   const rampPlaybackRate = (targetRate: number) => {
     const animation = animationRef.current;
@@ -126,8 +127,8 @@ function Carousel({
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     isDragging.current = true;
+    hasDragged.current = false;
 
-    event.currentTarget.setPointerCapture(event.pointerId);
     dragStartX.current = event.clientX;
 
     const currentTime = animationRef.current?.currentTime;
@@ -135,15 +136,31 @@ function Carousel({
   };
 
   const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
-    event.currentTarget.releasePointerCapture(event.pointerId);
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
 
     isDragging.current = false;
+  };
+
+  const handleClickCapture = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (hasDragged.current) {
+      event.preventDefault();
+      event.stopPropagation();
+      hasDragged.current = false;
+    }
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!enableDrag || !isDragging.current) return;
 
     const dragDistance = dragStartX.current - event.clientX;
+
+    if (!hasDragged.current) {
+      if (Math.abs(dragDistance) < 5) return;
+      hasDragged.current = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
 
     const newTime = dragStartTime.current + dragDistance * pixelTimeRef.current;
     const durationMs = durationMsRef.current;
@@ -189,6 +206,7 @@ function Carousel({
           onPointerUp={handlePointerUp}
           onPointerMove={handlePointerMove}
           onPointerCancel={handlePointerCancel}
+          onClickCapture={handleClickCapture}
         >
           <div className="flex shrink-0 gap-3 pr-3" ref={groupRef}>
             {items}

@@ -27,6 +27,20 @@ function ProjectCard({ project }: ProjectCardProps) {
           </span>
         ))}
       </div>
+      <span>
+        <div>
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" draggable={false}>
+              View Live
+            </a>
+          )}
+          {project.githubUrl && (
+            <a href={project.githubUrl} target="_blank" draggable={false}>
+              View Repo
+            </a>
+          )}
+        </div>
+      </span>
     </Card>
   );
 }
