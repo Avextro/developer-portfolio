@@ -7,40 +7,74 @@ interface ProjectCardProps {
 
 function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <Card className="project-card flex h-120 w-[320px] shrink-0 flex-col">
-      <h3 className="h-18">{project.name}</h3>
-      <img
-        className="select-none"
-        draggable={false}
-        src={`https://via.placeholder.com/300x200?text=${encodeURIComponent(project.name)}`}
-        alt={project.name}
-      />
-      <div className="project-card-context">
-        <p>Role: {project.role}</p>
-        <p>Context: {project.context}</p>
+    <Card
+      padding="none"
+      className="project-card flex h-140 w-100 shrink-0 flex-col overflow-hidden"
+    >
+      <div className="relative">
+        <img
+          className="aspect-video w-full select-none object-cover"
+          draggable={false}
+          src={
+            project.image ??
+            `https://via.placeholder.com/400x225?text=${encodeURIComponent(project.name)}`
+          }
+          alt={project.name}
+        />
+        <span className="absolute left-3 top-3 rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-on-secondary/90 shadow-md backdrop-blur-sm">
+          {project.context}
+        </span>
       </div>
-      <p>{project.description}</p>
-      <div className="project-card-technologies flex gap-1">
-        {project.technologies.map((technology) => (
-          <span key={technology.name}>
-            {technology.icon && <technology.icon />}
-          </span>
-        ))}
-      </div>
-      <span>
+
+      <div className="flex flex-1 flex-col gap-3 p-4">
         <div>
-          {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" draggable={false}>
-              View Live
-            </a>
-          )}
-          {project.githubUrl && (
-            <a href={project.githubUrl} target="_blank" draggable={false}>
-              View Repo
-            </a>
+          <h3 className="leading-tight">{project.name}</h3>
+          <p className="text-sm text-text-muted">{project.role}</p>
+        </div>
+
+        {project.description && (
+          <p className="line-clamp-4 text-sm">{project.description}</p>
+        )}
+
+        <div className="mt-auto flex flex-col gap-3">
+          <ul className="project-card-technologies flex flex-wrap gap-2 text-xl text-icon">
+            {project.technologies.map((technology) => (
+              <li key={technology.name} title={technology.name}>
+                {technology.icon && (
+                  <technology.icon aria-label={technology.name} />
+                )}
+              </li>
+            ))}
+          </ul>
+
+          {(project.liveUrl || project.githubUrl) && (
+            <div className="flex gap-2 border-t border-border pt-3">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  draggable={false}
+                  className="flex-1 rounded-lg bg-secondary px-3 py-2 text-center text-sm font-semibold text-on-secondary transition-colors hover:bg-secondary-hover"
+                >
+                  View Live
+                </a>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  draggable={false}
+                  className="flex-1 rounded-lg border border-border px-3 py-2 text-center text-sm font-semibold transition-colors hover:bg-surface-hover"
+                >
+                  View Code
+                </a>
+              )}
+            </div>
           )}
         </div>
-      </span>
+      </div>
     </Card>
   );
 }
