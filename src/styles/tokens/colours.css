@@ -55,8 +55,8 @@
   /* ========================================
      SEMANTIC – BRAND
   ======================================== */
-  --color-primary: var(--color-primary-500);
-  --color-primary-hover: var(--color-primary-300);
+  --color-primary: var(--color-primary-800);
+  --color-primary-hover: var(--color-primary-600);
   --color-on-primary: var(--color-neutral-100);
 
   --color-secondary: var(--color-secondary-500);
@@ -70,10 +70,21 @@
   /* ========================================
      SEMANTIC – SURFACES
   ======================================== */
-  --color-background: var(--color-primary-900);
-  --color-surface: var(--color-primary-700);
-  --color-surface-raised: var(--color-primary-500);
-  --color-surface-hover: var(--color-primary-600);
+  --color-background:
+    radial-gradient(
+      ellipse at 15% 10%,
+      color-mix(in srgb, var(--color-secondary) 12%, transparent),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 85% 90%,
+      color-mix(in srgb, var(--color-tertiary) 10%, transparent),
+      transparent 40%
+    ),
+    var(--color-primary-900);
+  --color-surface: rgb(from var(--color-primary-800) r g b / 60%);
+  --color-surface-raised: rgb(from var(--color-primary-500) r g b / 60%);
+  --color-surface-hover: rgb(from var(--color-primary-600) r g b / 60%);
 
   /* ========================================
      SEMANTIC – TEXT

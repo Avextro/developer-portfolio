@@ -30,18 +30,7 @@
   body {
     min-height: 100vh;
 
-    background:
-      radial-gradient(
-        ellipse at 15% 10%,
-        color-mix(in srgb, var(--color-secondary) 12%, transparent),
-        transparent 40%
-      ),
-      radial-gradient(
-        ellipse at 85% 90%,
-        color-mix(in srgb, var(--color-tertiary) 8%, transparent),
-        transparent 40%
-      ),
-      linear-gradient(135deg, var(--color-primary-900), var(--color-background));
+    background: var(--color-background);
 
     background-attachment: fixed;
 
@@ -118,22 +107,6 @@ textarea {
 img {
   display: block;
   max-width: 100%;
-}
-
-/* ========================================
-   Animation
-======================================== */
-@theme {
-  --animate-carousel: carousel-scroll 30s linear infinite;
-
-  @keyframes carousel-scroll {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
 }
 
 /* ========================================
