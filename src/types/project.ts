@@ -12,5 +12,9 @@ export interface Project {
   githubUrl?: string;
   liveUrl?: string;
   image?: string;
-  dataCompleted?: MonthYear;
+  /**
+   * Month the project finished, "ongoing" if it is live and still being
+   * updated, or "in-development" if it has not been released yet.
+   */
+  dateCompleted?: MonthYear | "ongoing" | "in-development";
 }

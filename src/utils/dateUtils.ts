@@ -17,6 +17,13 @@ export function formatMonthYear(value: MonthYear): string {
   });
 }
 
+/** Converts an MM-YYYY value to a number that sorts chronologically. */
+export function monthYearToSortKey(value: MonthYear): number {
+  const [month, year] = value.split("-").map(Number);
+
+  return year * 12 + month;
+}
+
 export function parseYear(value: number): Year {
   if (!Number.isInteger(value) || value < 1000 || value > 9999) {
     throw new Error(`Invalid year: ${value}`);
