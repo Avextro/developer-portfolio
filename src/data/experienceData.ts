@@ -12,7 +12,7 @@ const goatTradeCapstone: Experience = {
 
 const goatTrade: Experience = {
   company: "G.O.A.T Tradie",
-  role: "Full Stack Developer & Technical ProjectManager",
+  role: "Full Stack Developer & Technical Project Manager",
   startDate: parseMonthYear("11-2024"),
   highlights: [],
 };
