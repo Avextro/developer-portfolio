@@ -1,10 +1,7 @@
 import HeroSection from "./sections/HeroSection";
 import Footer from "./components/Footer";
 import ProjectsSection from "./sections/ProjectsSection";
-import ContactSection from "./sections/ContactSection";
-import EducationSection from "./sections/EducationSection";
-import ExperiencesSection from "./sections/ExperienceSection";
-import SkillsSection from "./sections/SkillsSection";
+import BackgroundSection from "./sections/BackgroundSection";
 import NavBar from "./components/NavBar";
 
 function App() {
@@ -13,10 +10,7 @@ function App() {
       <NavBar />
       <HeroSection />
       <ProjectsSection />
-      <ExperiencesSection />
-      <SkillsSection />
-      <EducationSection />
-      <ContactSection />
+      <BackgroundSection />
       <Footer />
     </main>
   );

@@ -9,11 +9,11 @@ function NavBar() {
 
       {/* Navigation */}
       <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 md:flex">
-        <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
       </div>
 
       {/* Contact links */}

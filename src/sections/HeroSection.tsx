@@ -4,7 +4,7 @@ function HeroSection() {
   return (
     <section id="hero">
       <Container>
-        <h1>Hi, I'm Leighton Cook</h1>
+        <h1 className="text-secondary">Hi, I'm Leighton Cook</h1>
 
         <h2 id="hero-title">Full Stack Developer</h2>
 
