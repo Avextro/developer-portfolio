@@ -1,5 +1,7 @@
 import type { Project } from "../types/project";
 import Card from "./Card";
+import Tag from "./Tag";
+import { formatMonthYear } from "../utils/dateUtils";
 
 interface ProjectCardProps {
   project: Project;
@@ -21,9 +23,18 @@ function ProjectCard({ project }: ProjectCardProps) {
           }
           alt={project.name}
         />
-        <span className="absolute left-3 top-3 rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-on-secondary/90 shadow-md backdrop-blur-sm">
+        <Tag variant="accent" className="absolute left-3 top-3 shadow-md">
           {project.context}
-        </span>
+        </Tag>
+        {project.dateCompleted && (
+          <Tag className="absolute right-3 top-3 bg-surface shadow-md backdrop-blur-sm">
+            {project.dateCompleted === "ongoing"
+              ? "Ongoing"
+              : project.dateCompleted === "in-development"
+                ? "In development"
+                : formatMonthYear(project.dateCompleted)}
+          </Tag>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-4">
