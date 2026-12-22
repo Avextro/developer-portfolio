@@ -1,3 +1,9 @@
+import {
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import type { Project } from "../types/project";
 import Card from "./Card";
 import Tag from "./Tag";
@@ -7,13 +13,69 @@ interface ProjectCardProps {
   project: Project;
 }
 
+/**
+ * Clamps a paragraph to however many whole lines fit in its container,
+ * recalculating whenever the container is resized.
+ */
+function useFitLineClamp() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLParagraphElement>(null);
+  const [fit, setFit] = useState<{ lines: number; lineHeight: number }>();
+
+  useLayoutEffect(() => {
+    const container = containerRef.current;
+    const text = textRef.current;
+    if (!container || !text) return;
+
+    const update = () => {
+      const style = getComputedStyle(text);
+      const lineHeight =
+        parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.2;
+      // Fractional height, so rounding can never let a partial line in.
+      // 0 means not even one line fits, so the paragraph is hidden entirely
+      const lines = Math.floor(
+        container.getBoundingClientRect().height / lineHeight,
+      );
+      setFit({ lines, lineHeight });
+    };
+
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(container);
+    // A late-loading webfont can change the line height without resizing
+    document.fonts?.ready.then(update);
+    return () => observer.disconnect();
+  }, []);
+
+  // Explicit height as a whole number of lines, so a browser whose
+  // line-clamp doesn't size the box still can't show a half-cut line
+  const style: CSSProperties | undefined = !fit
+    ? undefined
+    : fit.lines === 0
+      ? { display: "none" }
+      : {
+          display: "-webkit-box",
+          WebkitBoxOrient: "vertical",
+          WebkitLineClamp: fit.lines,
+          maxHeight: fit.lines * fit.lineHeight,
+        };
+
+  return { containerRef, textRef, style };
+}
+
 function ProjectCard({ project }: ProjectCardProps) {
+  const {
+    containerRef: descriptionContainerRef,
+    textRef: descriptionRef,
+    style: descriptionStyle,
+  } = useFitLineClamp();
+
   return (
     <Card
       padding="none"
       className="project-card flex h-140 w-100 shrink-0 flex-col overflow-hidden"
     >
-      <div className="relative">
+      <div className="relative shrink-0">
         <img
           className="aspect-video w-full select-none object-cover"
           draggable={false}
@@ -23,34 +85,69 @@ function ProjectCard({ project }: ProjectCardProps) {
           }
           alt={project.name}
         />
-        <Tag variant="accent" className="absolute left-3 top-3 shadow-md">
-          {project.context}
+        <Tag
+          variant="accent"
+          className="absolute left-3 top-3 max-w-[calc(50%-1rem)] shadow-md"
+        >
+          <span className="truncate">{project.context}</span>
         </Tag>
         {project.dateCompleted && (
-          <Tag className="absolute right-3 top-3 bg-surface shadow-md backdrop-blur-sm">
-            {project.dateCompleted === "ongoing"
-              ? "Ongoing"
-              : project.dateCompleted === "in-development"
-                ? "In development"
-                : formatMonthYear(project.dateCompleted)}
+          <Tag className="absolute right-3 top-3 max-w-[calc(50%-1rem)] bg-surface shadow-md backdrop-blur-sm">
+            <span className="truncate">
+              {project.dateCompleted === "ongoing"
+                ? "Ongoing"
+                : project.dateCompleted === "in-development"
+                  ? "In development"
+                  : formatMonthYear(project.dateCompleted)}
+            </span>
           </Tag>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        <div>
-          <h3 className="leading-tight">{project.name}</h3>
-          <p className="text-sm text-text-muted">{project.role}</p>
+      {/* min-h-0 lets the body shrink to the space left in the fixed-height
+          card, so the description absorbs any overflow instead of the buttons */}
+      <div className="flex min-h-0 flex-1 flex-col gap-2 p-4">
+        {/* Hierarchy: bold white title, small teal role label, muted body
+            copy, then the tech stack as icon chips so it reads as metadata */}
+        <div className="flex shrink-0 flex-col gap-1">
+          <h3
+            className="line-clamp-2 text-xl leading-tight font-bold"
+            title={project.name}
+          >
+            {project.name}
+          </h3>
+          <p
+            className="truncate text-xs font-semibold uppercase tracking-wider text-secondary"
+            title={project.role}
+          >
+            {project.role}
+          </p>
         </div>
 
         {project.description && (
-          <p className="line-clamp-4 text-sm">{project.description}</p>
+          <div
+            ref={descriptionContainerRef}
+            className="min-h-0 flex-1 overflow-hidden"
+          >
+            <p
+              ref={descriptionRef}
+              className="overflow-hidden text-sm text-text-muted"
+              title={project.description}
+              style={descriptionStyle}
+            >
+              {project.description}
+            </p>
+          </div>
         )}
 
-        <div className="mt-auto flex flex-col gap-3">
-          <ul className="project-card-technologies flex flex-wrap gap-2 text-xl text-icon">
+        <div className="mt-auto flex shrink-0 flex-col gap-2">
+          <ul className="project-card-technologies flex flex-wrap gap-1.5 text-base text-icon">
             {project.technologies.map((technology) => (
-              <li key={technology.name} title={technology.name}>
+              <li
+                key={technology.name}
+                title={technology.name}
+                className="rounded-md border border-border/60 bg-primary-900/60 p-1"
+              >
                 {technology.icon && (
                   <technology.icon aria-label={technology.name} />
                 )}
@@ -59,7 +156,7 @@ function ProjectCard({ project }: ProjectCardProps) {
           </ul>
 
           {(project.liveUrl || project.githubUrl) && (
-            <div className="flex gap-2 border-t border-border pt-3">
+            <div className="flex gap-2 border-t border-border pt-2">
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
