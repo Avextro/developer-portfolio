@@ -1,7 +1,9 @@
 function Footer() {
   return (
     <footer>
-      <p>© {new Date().getFullYear()} Leighton Cook</p>
+      <p className="flex justify-center mb-2">
+        © {new Date().getFullYear()} Leighton Cook
+      </p>
     </footer>
   );
 }
