@@ -110,6 +110,122 @@ img {
 }
 
 /* ========================================
+   Border trace
+   On pointer enter, the border colour fills in both directions from the entry
+   point until the two ends meet on the opposite side. On pointer leave, a gap
+   opens at the exit point and spreads both ways, erasing the colour. If the
+   pointer leaves before the fill finishes, the fill keeps going while the gap
+   cuts off its trail, until both have covered the whole ring.
+
+   State is driven from JS via data-trace (see utils/borderTrace):
+     (none) idle: no colour, nothing animating
+     "in"   fill grows to 100%
+     "out"  fill keeps growing to 100% while the erase grows to 100%;
+            JS returns to idle once the erase finishes
+
+   Two rings are drawn by pseudo-elements inside the element (not a real
+   border), so overflow-hidden on the element doesn't clip them:
+     ::before  the static base border colour
+     ::after   the animated colour, masked by the erase gap
+
+   Set --trace-width to match the border thickness you want.
+======================================== */
+
+@property --trace-progress {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --trace-erase {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@layer components {
+  .border-trace {
+    --trace-width: 1px;
+    --trace-base: var(--color-border);
+    --trace-color: var(--color-secondary);
+    --trace-duration: 600ms;
+
+    position: relative;
+  }
+
+  .border-trace::before,
+  .border-trace::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* Above positioned children (e.g. the project image) so the ring isn't covered */
+    z-index: 1;
+    padding: var(--trace-width);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .border-trace::before {
+    background: var(--trace-base);
+
+    /* Cut out the middle so only a ring of --trace-width remains */
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  .border-trace::after {
+    --trace-half: calc(var(--trace-progress) / 2);
+    --trace-gap: calc(var(--trace-erase) / 2);
+
+    /* Colour arc centred on the entry angle, growing both ways */
+    background: conic-gradient(
+      from var(--trace-start, 0deg),
+      var(--trace-color) 0 var(--trace-half),
+      transparent var(--trace-half) calc(100% - var(--trace-half)),
+      var(--trace-color) calc(100% - var(--trace-half))
+    );
+
+    /* Layers composite bottom-up: full box, minus the middle (= ring),
+       then intersected with everything except the erase gap at the exit angle */
+    mask:
+      conic-gradient(
+          from var(--trace-exit, 0deg),
+          transparent 0 var(--trace-gap),
+          #000 var(--trace-gap) calc(100% - var(--trace-gap)),
+          transparent calc(100% - var(--trace-gap))
+        )
+        intersect,
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+
+    /* Idle: snap back to nothing without animating */
+    transition: none;
+  }
+
+  .border-trace[data-trace="in"]::after,
+  .border-trace:focus-within:not([data-trace])::after {
+    --trace-progress: 100%;
+    transition: --trace-progress var(--trace-duration) ease-in-out;
+  }
+
+  .border-trace[data-trace="out"]::after {
+    --trace-progress: 100%;
+    --trace-erase: 100%;
+    transition:
+      --trace-progress var(--trace-duration) ease-in-out,
+      --trace-erase var(--trace-duration) ease-in-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .border-trace[data-trace]::after,
+    .border-trace:focus-within::after {
+      transition: none;
+    }
+  }
+}
+
+/* ========================================
    Accessibility
 ======================================== */
 

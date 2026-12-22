@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { IconType } from "react-icons";
+import { borderTraceHandlers } from "../../utils/borderTrace";
 
 interface BentoTileProps {
   id?: string;
@@ -25,10 +26,11 @@ function BentoTile({
     <article
       id={id}
       aria-labelledby={headingId}
-      className={`group relative flex scroll-mt-24 flex-col gap-5 overflow-hidden rounded-2xl border p-6 transition-colors ${
+      {...(accent ? {} : borderTraceHandlers)}
+      className={`group relative flex scroll-mt-24 flex-col gap-5 overflow-hidden rounded-2xl p-6 ${
         accent
-          ? "border-secondary bg-secondary text-on-secondary"
-          : "border-border bg-primary-800/60 hover:border-primary-400"
+          ? "border border-secondary bg-secondary text-on-secondary"
+          : "border-trace bg-primary-800/60"
       } ${className}`}
     >
       {/* Oversized watermark icon gives each tile its own identity */}

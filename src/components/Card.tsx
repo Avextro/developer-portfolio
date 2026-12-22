@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { borderTraceHandlers } from "../utils/borderTrace";
 
 interface CardProps {
   children: ReactNode;
@@ -16,7 +17,8 @@ const paddingStyles = {
 function Card({ children, className = "", padding = "md" }: CardProps) {
   return (
     <article
-      className={`rounded-xl  border-2 border-border bg-surface ${paddingStyles[padding]} ${className}`}
+      {...borderTraceHandlers}
+      className={`border-trace rounded-xl bg-surface [--trace-width:2px] ${paddingStyles[padding]} ${className}`}
     >
       {children}
     </article>
