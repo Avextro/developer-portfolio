@@ -8,12 +8,12 @@ import {
   cloudFirestore,
   cloudFunctions,
   cpp,
-  csharp,
   dart,
   firebaseAnalytics,
   firebaseAuthentication,
   flutter,
   googleCloud,
+  java,
   python,
   react,
   revenueCat,
@@ -25,7 +25,8 @@ const goatTradieApp: Project = {
   name: "GOAT Tradie Business App",
   dateCompleted: "ongoing",
   context: "Professional",
-  description: "",
+  description:
+    "A mobile app that teaches tradies how to run their business, with tools for their day-to-day operations. I started it from scratch as Team Lead of a university capstone and stayed on after graduating as Project Manager and full stack developer. I own every technical decision, from the initial architecture to App Store and Play Store releases, and I lead capstone teams, mentor students and manage the client roadmap and partnerships.",
   role: "Full Stack Developer & Technical Project Manager",
   technologies: [
     flutter,
@@ -45,7 +46,8 @@ const goatTradieAdmin: Project = {
   name: "GOAT Tradie Admin Tools",
   dateCompleted: "ongoing",
   context: "Professional",
-  description: "",
+  description:
+    "admin web dashboard for goat tradie app and a1 click estimator. features include analytics, remote feature toggles, admin user management, beta access management, gift code management and more.",
   role: "Sole Developer",
   technologies: [
     react,
@@ -58,14 +60,27 @@ const goatTradieAdmin: Project = {
   ],
 };
 
-const goatTradieEstimatingTool: Project = {
-  id: "goat-tradie-estimating-tool",
-  name: "GOAT Tradie Estimating Tool",
+const a1ClickEstimatorWebapp: Project = {
+  id: "a1-click-estimator-webapp",
+  name: "A1 Click Estimator Web App",
   dateCompleted: "ongoing",
   context: "Professional",
-  description: "",
+  description:
+    "assisted with feature planning with client, technical project management & mentoring of capstone team, move to full stack dev post capstone. key dev contributions: beta access, deployment pipeline, exported UI package, Xero integration. currently in beta testing",
   role: "Technical Project Manager",
   technologies: [],
+};
+
+const a1ClickEstimatorWebsite: Project = {
+  id: "a1-click-estimator-website",
+  name: "A1 Click Estimator Website",
+  dateCompleted: "ongoing",
+  context: "Professional",
+  description:
+    "marketing website for A1 click. developed v1 then setup a CI/CD pipeline with guardrails to allow non technical client to make trivial changes, while more complex changes require my review. ",
+  role: "Technical Project Manager",
+  technologies: [],
+  liveUrl: "https://a1clickestimator.com.au",
 };
 
 const vexelDisplay: Project = {
@@ -73,7 +88,8 @@ const vexelDisplay: Project = {
   name: "Vexel Display",
   dateCompleted: "in-development",
   context: "Personal",
-  description: "",
+  description:
+    "A multi-platform project for displaying pixel art and text on a LED matrix board, controlled via a mobile app. The project currently emulates and renders the LED matrix in a windows application, controlled via keyboard inputs. Currently in development is implementation of my communication protocol to allow a React Native mobile app to control the LED matrix.",
   role: "Sole Full Stack Developer",
   technologies: [cpp, react],
   githubUrl: "https://github.com/Avextro/Vexel-Display",
@@ -85,10 +101,10 @@ const cab202: Project = {
   name: "Microprocessor Simon Says",
   dateCompleted: parseMonthYear("11-2023"),
   context: "University",
-  description: "",
+  description:
+    "C++ and Assembly implementation of a Simon Says Memory Game on a QUTy microprocessor board. The game is implemented with a state machine and uses interrupts to handle button presses and LED outputs. The game is played by  using the duel digit seven segment display to light up 4 columns along with matching sounds in sequence,. the user must then repeat the sequence by pressing corresponding buttons, with the series getting longer each time. Upon fail the score is displayed.",
   role: "Sole Developer",
   technologies: [cpp, assembly],
-  githubUrl: "https://github.com/Avextro/CAB202-Microprocessors",
 };
 
 // const cab301: Project = {
@@ -133,19 +149,21 @@ const cab401: Project = {
 
 const cab302: Project = {
   id: "cab-302",
-  name: "Pet Manager",
+  name: "Virtual Pet Simulator",
 
   dateCompleted: parseMonthYear("11-2024"),
   context: "University",
-  description: "",
+  description:
+    "Introduction to Software Development in a team environment. Java Application with GUI using JavaFX, a SLQlite database and authentication. Basica pet care and management systems. CI/CD pipeline, unit testing, user stories, agile development, sprints. Documentation wiki. ",
   role: "Front End Developer",
-  technologies: [csharp],
+  technologies: [java],
 };
 
 export const projects: Project[] = [
   goatTradieApp,
   goatTradieAdmin,
-  goatTradieEstimatingTool,
+  a1ClickEstimatorWebapp,
+  a1ClickEstimatorWebsite,
   vexelDisplay,
   cab202, // microprocessor
   //cab301,   // C# inventory
