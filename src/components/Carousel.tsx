@@ -125,7 +125,16 @@ function Carousel({
     };
   }, []);
 
+  // Drag is tracked with window listeners rather than pointer capture: capture
+  // retargets the pointer to the track, which fires pointerleave on the card
+  // under the cursor and erases its border-trace highlight mid-drag.
+  const stopDragRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => () => stopDragRef.current?.(), []);
+
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!enableDrag || event.button !== 0) return;
+
     isDragging.current = true;
     hasDragged.current = false;
 
@@ -133,14 +142,40 @@ function Carousel({
 
     const currentTime = animationRef.current?.currentTime;
     dragStartTime.current = typeof currentTime === "number" ? currentTime : 0;
-  };
 
-  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    }
+    const handlePointerMove = (moveEvent: PointerEvent) => {
+      if (!isDragging.current) return;
 
-    isDragging.current = false;
+      const dragDistance = dragStartX.current - moveEvent.clientX;
+
+      if (!hasDragged.current) {
+        if (Math.abs(dragDistance) < 5) return;
+        hasDragged.current = true;
+      }
+
+      const newTime =
+        dragStartTime.current + dragDistance * pixelTimeRef.current;
+      const durationMs = durationMsRef.current;
+      const wrappedTime = ((newTime % durationMs) + durationMs) % durationMs;
+
+      if (animationRef.current) {
+        animationRef.current.currentTime = wrappedTime;
+      }
+    };
+
+    const stopDrag = () => {
+      isDragging.current = false;
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerup", stopDrag);
+      window.removeEventListener("pointercancel", stopDrag);
+      stopDragRef.current = null;
+    };
+
+    stopDragRef.current?.();
+    stopDragRef.current = stopDrag;
+    window.addEventListener("pointermove", handlePointerMove);
+    window.addEventListener("pointerup", stopDrag);
+    window.addEventListener("pointercancel", stopDrag);
   };
 
   const handleClickCapture = (event: React.MouseEvent<HTMLDivElement>) => {
@@ -149,31 +184,6 @@ function Carousel({
       event.stopPropagation();
       hasDragged.current = false;
     }
-  };
-
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!enableDrag || !isDragging.current) return;
-
-    const dragDistance = dragStartX.current - event.clientX;
-
-    if (!hasDragged.current) {
-      if (Math.abs(dragDistance) < 5) return;
-      hasDragged.current = true;
-      event.currentTarget.setPointerCapture(event.pointerId);
-    }
-
-    const newTime = dragStartTime.current + dragDistance * pixelTimeRef.current;
-    const durationMs = durationMsRef.current;
-    const wrappedTime = ((newTime % durationMs) + durationMs) % durationMs;
-
-    if (animationRef.current) {
-      animationRef.current.currentTime = wrappedTime;
-    }
-  };
-
-  const handlePointerCancel = () => {
-    isDragging.current = false;
-    animationRef.current?.play();
   };
 
   const handleMouseEnter = () => {
@@ -203,9 +213,6 @@ function Carousel({
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
           onPointerDown={handlePointerDown}
-          onPointerUp={handlePointerUp}
-          onPointerMove={handlePointerMove}
-          onPointerCancel={handlePointerCancel}
           onClickCapture={handleClickCapture}
         >
           <div className="flex shrink-0 gap-3 pr-3" ref={groupRef}>
